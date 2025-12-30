@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reporte Tickets • Envío / Recepción</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logoMark" aria-hidden="true"></div>
+      <div>
+        <div class="brandTitle">Reporte de Tickets</div>
+        <div class="brandSub">Envío / Recepción</div>
+      </div>
+    </div>
+
+    <div class="topbarRight">
+      <div class="pill" title="Se actualiza automáticamente">
+        <span class="pillLabel">Auto refresh</span>
+        <span class="pillValue" id="countdown">10:00</span>
+      </div>
+      <button class="btn btnGhost" id="btnRefresh" title="Actualizar ahora">Actualizar</button>
+      <button class="btn" id="btnExport" title="Exportar lo filtrado a CSV">Exportar CSV</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="panelHead">
+        <div class="panelTitle">Búsqueda y filtros</div>
+        <div class="panelMeta">
+          <span class="muted" id="statusText">Cargando…</span>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="field">
+          <label>Buscar en</label>
+          <select id="colSelect"></select>
+        </div>
+
+        <div class="field grow">
+          <label>Texto</label>
+          <input id="searchInput" type="text" placeholder="Filtra según la columna seleccionada" />
+        </div>
+
+        <div class="field">
+          <label>Global</label>
+          <input id="globalInput" type="text" placeholder="Busca en todo el registro" />
+        </div>
+
+        <div class="field">
+          <label>Consolidado</label>
+          <select id="consolidadoSelect">
+            <option value="">Todos</option>
+            <option value="Si">Si</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Estado</label>
+          <input id="estadoInput" type="text" placeholder="Ej: 25/26-C18108" />
+        </div>
+      </div>
+
+      <!-- ✅ IMPORTANTE: Se quitaron SOLO los 3 chips/filtros rápidos.
+           No se eliminó nada más de filtros/búsqueda. -->
+
+      <div class="tableWrap">
+        <table class="table" id="mainTable">
+          <thead>
+            <tr>
+              <th data-key="Ticket">Ticket</th>
+              <th data-key="TicketPadre">TicketPadre</th>
+              <th data-key="FechaRecibido">FechaRecibido</th>
+              <th data-key="Sacos" class="num">Sacos</th>
+              <th data-key="Peso" class="num">Peso</th>
+              <th data-key="Calidad Recibido">Calidad Recibido</th>
+              <th data-key="Certificacion">Certificación</th>
+              <th data-key="Cliente">Cliente</th>
+              <th data-key="Proceso">Proceso</th>
+              <th data-key="Estado">Estado</th>
+              <th class="actions">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="footerBar">
+        <div class="muted">
+          Mostrando <b id="shownCount">0</b> de <b id="totalCount">0</b>
+        </div>
+
+        <div class="pager">
+          <button class="btn btnGhost" id="prevPage" title="Anterior">◀</button>
+          <div class="pill">
+            <span class="pillLabel">Página</span>
+            <span class="pillValue" id="pageInfo">1 / 1</span>
+          </div>
+          <button class="btn btnGhost" id="nextPage" title="Siguiente">▶</button>
+
+          <select id="pageSize" class="selectMini" title="Filas por página">
+            <option value="10">10</option>
+            <option value="25" selected>25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modalOverlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalHead">
+        <div class="modalHeadLeft">
+          <div class="modalTitle" id="modalTitle">Detalle</div>
+          <div class="modalSubtitle" id="modalSubtitle">—</div>
+        </div>
+        <button class="iconBtn" id="modalClose" title="Cerrar">✕</button>
+      </div>
+
+      <div class="modalTabs">
+        <button class="tab active" data-tab="envio">Envío</button>
+        <button class="tab" data-tab="recepcion">Recepción</button>
+      </div>
+
+      <div class="modalBody">
+        <section class="tabPanel active" id="panel-envio">
+          <div class="sectionTitle">Datos de Envío</div>
+          <div class="kvGrid" id="envioGrid"></div>
+        </section>
+
+        <section class="tabPanel" id="panel-recepcion">
+          <div class="sectionTitle">Datos de Recepción</div>
+          <div class="kvGrid" id="recepcionGrid"></div>
+        </section>
+      </div>
+
+      <div class="modalFoot">
+        <div class="muted" id="modalHint">Tip: alterna Envío/Recepción.</div>
+        <div class="modalFootRight">
+          <button class="btn btnGhost" id="btnPrevTab">←</button>
+          <button class="btn btnGhost" id="btnNextTab">→</button>
+          <button class="btn" id="btnCopy">Copiar resumen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
